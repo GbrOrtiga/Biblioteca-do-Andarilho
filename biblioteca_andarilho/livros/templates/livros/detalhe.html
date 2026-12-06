@@ -1,0 +1,18 @@
+{% extends 'livros/base.html' %}
+
+{% block titulo %}{{ livro.titulo }} | Biblioteca do Andarilho{% endblock %}
+
+{% block conteudo %}
+<p><a href="{% url 'catalogo' %}">Voltar ao catálogo</a></p>
+<h1>{{ livro.titulo }}</h1>
+<p><strong>Autor:</strong> {{ livro.autor }}</p>
+<p><strong>Categoria:</strong> {{ livro.get_categoria_display }}
+    {% if livro.subcategoria %}/ {{ livro.subcategoria }}{% endif %}
+</p>
+<h2>Descrição</h2>
+<p>{{ livro.descricao|linebreaks }}</p>
+<p><strong>Licença ou autorização:</strong> {{ livro.licenca }}</p>
+{% if livro.link_acesso %}
+<p><a class="botao" href="{{ livro.link_acesso }}" target="_blank" rel="noopener noreferrer">Acessar a obra</a></p>
+{% endif %}
+{% endblock %}

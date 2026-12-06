@@ -1,0 +1,33 @@
+{% extends 'livros/base.html' %}
+
+{% block titulo %}Minhas publicações | Biblioteca do Andarilho{% endblock %}
+
+{% block conteudo %}
+<h1>{% if user.is_staff %}Gerenciar livros{% else %}Minhas publicações{% endif %}</h1>
+<p>Novos livros aparecem no catálogo depois da aprovação de um administrador.</p>
+<p><a class="botao" href="{% url 'novo_livro' %}">Cadastrar livro</a></p>
+
+<div class="livros">
+    {% for livro in livros %}
+    <article class="livro">
+        <h2>{{ livro.titulo }}</h2>
+        <p><strong>Autor:</strong> {{ livro.autor }}</p>
+        <p><strong>Situação:</strong>
+            {% if livro.aprovado %}Publicado{% else %}Aguardando aprovação{% endif %}
+        </p>
+        {% if user.is_staff %}
+        <p><strong>Colaborador:</strong> {{ livro.publicado_por.username }}</p>
+        {% endif %}
+        <p>
+            <a href="{% url 'editar_livro' livro.id %}">Editar</a> |
+            <a href="{% url 'excluir_livro' livro.id %}">Excluir</a>
+            {% if livro.aprovado %}
+            | <a href="{% url 'detalhe_livro' livro.id %}">Ver no catálogo</a>
+            {% endif %}
+        </p>
+    </article>
+    {% empty %}
+    <p>Você ainda não cadastrou livros.</p>
+    {% endfor %}
+</div>
+{% endblock %}

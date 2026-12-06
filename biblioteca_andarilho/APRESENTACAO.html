@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apresentação — Biblioteca do Andarilho</title>
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: #0d3b66;
+            color: #172b4d;
+            font-family: Arial, sans-serif;
+        }
+        .apresentacao {
+            height: 100vh;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+        }
+        .slide {
+            min-height: 100vh;
+            padding: 8vh 10vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            scroll-snap-align: start;
+            background: #f0f4f8;
+            border-bottom: 12px solid #0077b6;
+        }
+        .slide:nth-child(even) { background: #ffffff; }
+        .capa {
+            align-items: center;
+            text-align: center;
+            background: #0d3b66;
+            color: white;
+        }
+        .capa img { width: 150px; height: 150px; object-fit: cover; }
+        h1 { margin: 12px 0; color: #0d3b66; font-size: clamp(2rem, 5vw, 4rem); }
+        .capa h1 { color: white; }
+        h2 { color: #0d3b66; font-size: clamp(1.7rem, 4vw, 2.8rem); }
+        li, p { font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.5; }
+        .destaque { color: #0077b6; font-weight: bold; }
+        .navegacao { display: flex; justify-content: space-between; margin-top: 32px; }
+        .navegacao a {
+            padding: 10px 16px;
+            border-radius: 6px;
+            background: #0077b6;
+            color: white;
+            text-decoration: none;
+        }
+        .capa .navegacao a { background: white; color: #0d3b66; }
+        @media (max-width: 600px) {
+            .slide { padding: 7vh 7vw; }
+        }
+    </style>
+</head>
+<body>
+<main class="apresentacao">
+    <section class="slide capa" id="inicio">
+        <img src="static/images/logo-andarilho.jpeg" alt="Logo da Biblioteca do Andarilho">
+        <h1>Biblioteca do Andarilho</h1>
+        <p>Um protótipo acadêmico para organizar e compartilhar conhecimento.</p>
+        <nav class="navegacao"><span></span><a href="#objetivo">Iniciar apresentação →</a></nav>
+    </section>
+
+    <section class="slide" id="objetivo">
+        <h2>Objetivo do sistema</h2>
+        <p>Reunir livros e materiais de estudo em um catálogo simples, acessível e organizado.</p>
+        <ul>
+            <li>Pesquisar por título, autor ou descrição.</li>
+            <li>Filtrar por Estudos, Popular ou Científica.</li>
+            <li>Compartilhar somente obras próprias, autorizadas ou em domínio público.</li>
+        </ul>
+        <nav class="navegacao"><a href="#inicio">← Anterior</a><a href="#perfis">Próximo →</a></nav>
+    </section>
+
+    <section class="slide" id="perfis">
+        <h2>Perfis e permissões</h2>
+        <ul>
+            <li><span class="destaque">Visitante e leitor:</span> consultam o catálogo público.</li>
+            <li><span class="destaque">Escritor / colaborador:</span> cadastra, edita e exclui suas publicações.</li>
+            <li><span class="destaque">Administrador:</span> gerencia todos os livros e aprova os que serão publicados.</li>
+        </ul>
+        <nav class="navegacao"><a href="#objetivo">← Anterior</a><a href="#fluxo">Próximo →</a></nav>
+    </section>
+
+    <section class="slide" id="fluxo">
+        <h2>Fluxo de publicação</h2>
+        <ol>
+            <li>O colaborador cria uma conta e seleciona seu perfil.</li>
+            <li>Cadastra os dados do livro e informa a licença ou autorização.</li>
+            <li>O livro fica aguardando aprovação e não aparece no catálogo público.</li>
+            <li>O administrador revisa a publicação pelo painel `/admin/`.</li>
+            <li>Após aprovação, qualquer pessoa pode consultar o livro.</li>
+        </ol>
+        <nav class="navegacao"><a href="#perfis">← Anterior</a><a href="#crud">Próximo →</a></nav>
+    </section>
+
+    <section class="slide" id="crud">
+        <h2>O CRUD de livros</h2>
+        <ul>
+            <li><span class="destaque">Create:</span> cadastrar um livro.</li>
+            <li><span class="destaque">Read:</span> pesquisar, listar e consultar detalhes.</li>
+            <li><span class="destaque">Update:</span> alterar os dados de uma publicação própria.</li>
+            <li><span class="destaque">Delete:</span> excluir após confirmação.</li>
+        </ul>
+        <p>Os dados incluem título, autor, descrição, categoria, subcategoria, link e licença.</p>
+        <nav class="navegacao"><a href="#fluxo">← Anterior</a><a href="#arquivos">Próximo →</a></nav>
+    </section>
+
+    <section class="slide" id="arquivos">
+        <h2>Como o projeto está organizado</h2>
+        <ul>
+            <li><span class="destaque">models.py:</span> estrutura dos dados.</li>
+            <li><span class="destaque">forms.py:</span> formulários validados.</li>
+            <li><span class="destaque">views.py:</span> ações e regras do sistema.</li>
+            <li><span class="destaque">urls.py:</span> caminhos das páginas.</li>
+            <li><span class="destaque">templates:</span> telas HTML; <span class="destaque">static:</span> CSS e logo.</li>
+            <li><span class="destaque">tests.py:</span> verificações automáticas.</li>
+        </ul>
+        <nav class="navegacao"><a href="#crud">← Anterior</a><a href="#uso">Próximo →</a></nav>
+    </section>
+
+    <section class="slide" id="uso">
+        <h2>Como executar e demonstrar</h2>
+        <ol>
+            <li>Ativar o ambiente virtual e executar `python manage.py runserver`.</li>
+            <li>Abrir `http://127.0.0.1:8000/` e criar uma conta colaboradora.</li>
+            <li>Cadastrar um livro e observar que ele aguarda aprovação.</li>
+            <li>Criar um administrador com `python manage.py createsuperuser`.</li>
+            <li>Aprovar o livro em `/admin/` e confirmar que aparece no catálogo.</li>
+        </ol>
+        <p>O guia README.md descreve os comandos e explica cada arquivo do projeto.</p>
+        <nav class="navegacao"><a href="#arquivos">← Anterior</a><a href="#inicio">Voltar ao início ↑</a></nav>
+    </section>
+</main>
+</body>
+</html>

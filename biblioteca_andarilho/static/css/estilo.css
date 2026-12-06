@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #f0f4f8;
+    color: #1a202c;
+    font-family: Arial, sans-serif;
+}
+
+.cabecalho {
+    padding: 16px;
+    background: #0d3b66;
+    color: white;
+    text-align: center;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.marca img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #0077b6;
+}
+
+.menu a,
+.menu button {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.menu a:hover,
+.menu button:hover {
+    background: #0096c7;
+}
+
+.menu form {
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    width: min(1100px, 100%);
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.conteudo {
+    padding: 24px;
+    border-left: 5px solid #0077b6;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 4px 8px #00000012;
+}
+
+.conteudo h1,
+.conteudo h2 {
+    color: #0d3b66;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    margin: 6px 0 14px;
+    padding: 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 5px;
+    font: inherit;
+}
+
+button,
+.botao {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 5px;
+    background: #0077b6;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.busca {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 8px 12px;
+    align-items: end;
+    margin: 20px 0;
+}
+
+.busca label:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.busca input {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.busca select {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.busca button {
+    grid-column: 3;
+    grid-row: 2;
+    margin-bottom: 14px;
+}
+
+.livros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.livro {
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+}
+
+.mensagem {
+    padding: 12px;
+    border-radius: 5px;
+    background: #e2f5e9;
+}
+
+footer {
+    padding: 14px;
+    background: #1d3557;
+    color: white;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .menu {
+        flex-wrap: wrap;
+    }
+
+    .busca {
+        display: block;
+    }
+
+    .marca {
+        font-size: 1.2rem;
+    }
+}

@@ -1,0 +1,14 @@
+{% extends 'livros/base.html' %}
+
+{% block titulo %}{% if livro %}Editar{% else %}Cadastrar{% endif %} livro{% endblock %}
+
+{% block conteudo %}
+<h1>{% if livro %}Editar livro{% else %}Cadastrar livro{% endif %}</h1>
+<p>Cadastre apenas obras próprias, em domínio público ou autorizadas para publicação.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar</button>
+    <a href="{% url 'meus_livros' %}">Cancelar</a>
+</form>
+{% endblock %}
