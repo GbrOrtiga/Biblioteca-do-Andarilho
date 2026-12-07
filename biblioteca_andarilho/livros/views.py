@@ -19,7 +19,6 @@ def cadastro(request):
     return render(request, 'livros/cadastro.html', {'form': form})
 
 
-@login_required
 def catalogo_livros(request):
     livros = Livro.objects.filter(aprovado=True)
     termo = request.GET.get('q', '').strip()
@@ -47,7 +46,6 @@ def catalogo_livros(request):
     )
 
 
-@login_required
 def detalhe_livro(request, livro_id):
     livro = get_object_or_404(Livro, id=livro_id, aprovado=True)
     return render(request, 'livros/detalhe.html', {'livro': livro})
