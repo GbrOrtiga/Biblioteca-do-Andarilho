@@ -1,0 +1,377 @@
+{
+  "info": {
+    "_postman_id": "d875e2a2-7f28-4478-bdce-6a2092bc46a3",
+    "name": "Biblioteca do Andarilho API",
+    "description": "Requisições de autenticação e gerenciamento de livros. Configure base_url, usuario, senha e access_token nas variáveis da coleção antes de usar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "usuario",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "senha",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "livro_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Obter tokens",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{usuario}}\",\n  \"password\": \"{{senha}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/token/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "token",
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Renovar access token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/token/refresh/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "token",
+                "refresh",
+                ""
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar livros",
+      "item": [
+        {
+          "name": "Listar livros aprovados",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/livros/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pesquisar livros",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/livros/?q=machado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "machado"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por categoria",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/livros/?categoria=estudos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "estudos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar livro por ID (com token)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/livros/{{livro_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                "{{livro_id}}",
+                ""
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gerenciar livros (requer token)",
+      "item": [
+        {
+          "name": "Cadastrar livro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Meu livro\",\n  \"autor\": \"Nome do autor\",\n  \"descricao\": \"Descrição do livro.\",\n  \"categoria\": \"estudos\",\n  \"subcategoria\": \"História\",\n  \"link_acesso\": \"https://exemplo.com/livro\",\n  \"licenca\": \"Domínio público\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/livros/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Editar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Descrição atualizada.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/livros/{{livro_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                "{{livro_id}}",
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Substituir dados (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Meu livro atualizado\",\n  \"autor\": \"Nome do autor\",\n  \"descricao\": \"Descrição atualizada.\",\n  \"categoria\": \"estudos\",\n  \"subcategoria\": \"História\",\n  \"link_acesso\": \"https://exemplo.com/livro\",\n  \"licenca\": \"Domínio público\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/livros/{{livro_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                "{{livro_id}}",
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aprovar livro (administrador)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aprovado\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/livros/{{livro_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                "{{livro_id}}",
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Excluir livro",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/livros/{{livro_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                "{{livro_id}}",
+                ""
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

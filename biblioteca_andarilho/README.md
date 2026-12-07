@@ -39,6 +39,8 @@ No VS Code, abra a pasta `biblioteca_andarilho` e selecione o interpretador `.ve
 
 O protótipo guarda os dados do livro e um link opcional para acessá-lo; ele não faz upload ou hospedagem de arquivos. Só cadastre obras próprias, em domínio público ou com autorização/licença de publicação.
 
+Para consultar e testar os endpoints da API no Postman, veja o [Guia da API no Postman](./POSTMAN.md).
+
 Para executar os testes:
 
 ```powershell
