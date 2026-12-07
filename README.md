@@ -23,8 +23,8 @@ Público: estudantes de escola e faculdade, concurseiros, pesquisadores, profess
 
 - Pedro Henrique
 - Gabriel Ortiga
-- Arthur Amaral
-- Lucas Ferreira
+- Arthur Amaral dos Santos
+- Lucas Ferreira de Sousa
 
 ## Tecnologias
 
