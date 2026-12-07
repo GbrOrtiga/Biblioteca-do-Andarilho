@@ -21,8 +21,8 @@ Público: estudantes de escola e faculdade, concurseiros, pesquisadores, profess
 
 ## Integrantes
 
-- Pedro Henrique
-- Gabriel Ortiga
+- Pedro Henrique Monteiro Bulhões do Nascimento 
+- Gabriel Ortiga Vassallo Fernandez
 - Arthur Amaral dos Santos
 - Lucas Ferreira de Sousa
 
