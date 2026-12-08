@@ -59,7 +59,18 @@ Ainda não configuradas. Hoje a `SECRET_KEY` e o `DEBUG` estão direto no `confi
 
 ## API
 
-- Guia e coleção do Postman: [POSTMAN.md](biblioteca_andarilho/POSTMAN.md)
+Guia e coleção do Postman: [POSTMAN.md](biblioteca_andarilho/POSTMAN.md)
+
+| Método | Rota | O que faz | Quem pode |
+| --- | --- | --- | --- |
+| POST | `/api/token/` | Login, devolve o token JWT | Todos |
+| POST | `/api/token/refresh/` | Renova o token | Todos |
+| GET | `/api/livros/` | Lista livros (filtros `q` e `categoria`) | Todos |
+| GET | `/api/livros/{id}/` | Mostra um livro | Todos |
+| POST | `/api/livros/` | Cadastra livro (fica aguardando aprovação) | Colaborador e admin |
+| PUT / PATCH | `/api/livros/{id}/` | Altera livro (só admin aprova) | Dono e admin |
+| DELETE | `/api/livros/{id}/` | Exclui livro | Dono e admin |
+| GET | `/api/usuarios/` | Lista usuários | Admin |
 
 ## Diagramas
 
@@ -76,5 +87,9 @@ Ficam na pasta [docs/diagramas](docs/diagramas). Cada um tem o arquivo `.drawio`
 
 - [Documento 2.0](Documento%202.0%20%281%29.pdf)
 - [Explicação do projeto](Explica%C3%A7%C3%A3o.pdf)
-- [Mapa de empatia](WhatsApp%20Image%202026-12-04%20at%2022.33.31.jpeg)
+- [Visão do projeto (escopo, riscos e critérios)](docs/visao.md)
+- [Casos de uso (descrição de cada um)](docs/casos-de-uso.md)
+- [Identidade visual e telas](docs/telas.md)
+- [Planejamento](docs/planejamento.md)
+- [Mapa de empatia](docs/imagens/mapa-de-empatia.jpeg)
 - [Detalhes de cada arquivo do código](biblioteca_andarilho/README.md)
