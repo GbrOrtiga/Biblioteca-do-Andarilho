@@ -31,7 +31,6 @@ Público: estudantes de escola e faculdade, concurseiros, pesquisadores, profess
 - Python e Django
 - Django REST Framework
 - Simple JWT (autenticação da API)
-- drf-spectacular (documentação Swagger/Redoc)
 - SQLite
 - HTML e CSS
 
@@ -50,12 +49,6 @@ python manage.py runserver
 
 Depois é só abrir http://127.0.0.1:8000/.
 
-Para rodar os testes:
-
-```bash
-python manage.py test livros
-```
-
 ## Variáveis de ambiente
 
 Ainda não configuradas. Hoje a `SECRET_KEY` e o `DEBUG` estão direto no `config/settings.py` e vão passar para variáveis de ambiente antes da publicação:
@@ -66,13 +59,22 @@ Ainda não configuradas. Hoje a `SECRET_KEY` e o `DEBUG` estão direto no `confi
 
 ## API
 
-- Documentação (rodando local): http://127.0.0.1:8000/api/docs/swagger/
 - Guia e coleção do Postman: [POSTMAN.md](biblioteca_andarilho/POSTMAN.md)
+
+## Diagramas
+
+Ficam na pasta [docs/diagramas](docs/diagramas). Cada um tem o arquivo `.drawio` (abre no draw.io) e a imagem `.png`.
+
+- [Casos de uso](docs/diagramas/diagrama-casos-de-uso.png)
+- [Classes](docs/diagramas/diagrama-de-classes.png)
+- [Modelo conceitual (DER)](docs/diagramas/diagrama-er.png)
+- [Modelo lógico do banco](docs/diagramas/modelo-logico.png)
+- [Componentes](docs/diagramas/diagrama-componentes.png)
+- [Implantação](docs/diagramas/diagrama-implantacao.png)
 
 ## Documentos
 
-- [Documento 2.0](Documento%202.0.pdf)
+- [Documento 2.0](Documento%202.0%20%281%29.pdf)
 - [Explicação do projeto](Explica%C3%A7%C3%A3o.pdf)
-- [Diagrama de casos de uso](WhatsApp%20Image%202026-12-04%20at%2022.33.09.jpeg)
 - [Mapa de empatia](WhatsApp%20Image%202026-12-04%20at%2022.33.31.jpeg)
 - [Detalhes de cada arquivo do código](biblioteca_andarilho/README.md)
